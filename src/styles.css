@@ -1,0 +1,157 @@
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@700;800;900&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&display=swap');
+@import 'tailwindcss';
+@plugin '@tailwindcss/typography';
+
+@import 'tw-animate-css';
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  --sip-coral: #f94040;
+  --sip-sky: #3bb8e8;
+  --sip-bg: #f5f5f7;
+  --sip-ink: #1a1a1f;
+  --sip-ink-muted: #4a4a55;
+  --sip-card: #ffffff;
+  --sip-line: rgba(26, 26, 31, 0.08);
+  --sip-coral-soft: color-mix(in oklab, var(--sip-coral) 18%, white);
+  --sip-sky-soft: color-mix(in oklab, var(--sip-sky) 16%, white);
+  --sip-hero-a: color-mix(in oklab, var(--sip-coral) 22%, transparent);
+  --sip-hero-b: color-mix(in oklab, var(--sip-sky) 20%, transparent);
+
+  --background: var(--sip-bg);
+  --foreground: var(--sip-ink);
+  --card: var(--sip-card);
+  --card-foreground: var(--sip-ink);
+  --popover: var(--sip-card);
+  --popover-foreground: var(--sip-ink);
+  --primary: var(--sip-coral);
+  --primary-foreground: #ffffff;
+  --secondary: color-mix(in oklab, var(--sip-sky) 12%, white);
+  --secondary-foreground: var(--sip-ink);
+  --muted: #ebebef;
+  --muted-foreground: var(--sip-ink-muted);
+  --accent: color-mix(in oklab, var(--sip-sky) 14%, white);
+  --accent-foreground: var(--sip-ink);
+  --destructive: oklch(0.577 0.245 27.325);
+  --destructive-foreground: #ffffff;
+  --border: var(--sip-line);
+  --input: var(--sip-line);
+  --ring: color-mix(in oklab, var(--sip-sky) 45%, transparent);
+  --radius: 0.875rem;
+}
+
+@theme inline {
+  --font-sans: 'DM Sans', ui-sans-serif, system-ui, sans-serif;
+  /* Creates the `font-display` utility */
+  --font-display: 'Nunito', ui-sans-serif, system-ui, sans-serif;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-sip-coral: var(--sip-coral);
+  --color-sip-sky: var(--sip-sky);
+  --color-sip-bg: var(--sip-bg);
+  --color-sip-ink: var(--sip-ink);
+  --color-sip-muted: var(--sip-ink-muted);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+html,
+body,
+#app {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  color: var(--sip-ink);
+  font-family: var(--font-sans);
+  background-color: var(--sip-bg);
+  background-image:
+    radial-gradient(900px 520px at 8% -8%, var(--sip-hero-a), transparent 55%),
+    radial-gradient(820px 480px at 92% 0%, var(--sip-hero-b), transparent 52%),
+    radial-gradient(600px 360px at 50% 100%, color-mix(in oklab, var(--sip-sky) 8%, transparent), transparent 65%);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+  opacity: 0.35;
+  background:
+    radial-gradient(circle at 22% 18%, rgba(255, 255, 255, 0.85), transparent 38%),
+    radial-gradient(circle at 78% 30%, color-mix(in oklab, var(--sip-sky) 12%, transparent), transparent 42%);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.sip-card {
+  @apply rounded-2xl border border-black/5 bg-white/90 shadow-sm backdrop-blur-sm transition duration-300 ease-out;
+}
+
+.sip-card:hover {
+  @apply -translate-y-0.5 border-sip-sky/25 shadow-md;
+}
+
+.sip-btn-primary {
+  @apply inline-flex items-center justify-center rounded-full bg-sip-coral px-6 py-3 text-sm font-bold text-white shadow-md transition duration-200 ease-out;
+}
+
+.sip-btn-primary:hover {
+  @apply scale-[1.02] bg-sip-coral shadow-lg;
+}
+
+.sip-btn-primary:active {
+  @apply scale-[0.98];
+}
+
+.sip-btn-outline {
+  @apply inline-flex items-center justify-center rounded-full border-2 border-sip-sky/40 bg-white/80 px-5 py-2.5 text-sm font-semibold text-sip-ink shadow-sm transition duration-200 ease-out;
+}
+
+.sip-btn-outline:hover {
+  @apply border-sip-sky bg-sip-sky/10 shadow-md;
+}
+
+.sip-input {
+  @apply w-full rounded-xl border border-black/10 bg-white px-4 py-3 text-sm text-sip-ink shadow-inner transition placeholder:text-sip-muted/70 focus:border-sip-sky/50 focus:outline-none focus:ring-2 focus:ring-sip-sky/25;
+}
